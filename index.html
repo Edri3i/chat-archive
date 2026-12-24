@@ -9,10 +9,10 @@
 :root{
   --cream:#fff8ec;--paper:#fffdf7;--ink:#141414;--muted:#6f6a61;
   --yellow:#ffd21f;--red:#ff4b4b;--green:#57c84b;--blue:#8fd8f2;--sky:#cdeffd;
-  --border:2px solid var(--ink);--shadow:4px 4px 0 var(--ink);--shadow-sm:2.5px 2.5px 0 var(--ink);
+  --border:2px solid var(--ink);--shadow:4px 4px 0 var(--ink);--shadow-sm:2.5px 2.5px 0 var(--ink);--surface:#ffffff;--on-yellow:#141414;--body:#f5b921
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f5b921;color:var(--ink);
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--body);color:var(--ink);transition:background .25s,color .25s;
   background-image:radial-gradient(#0000002b 1.4px,transparent 1.5px);background-size:22px 22px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -26,43 +26,38 @@ button{cursor:pointer}
 
 /* header like the sample */
 .top{display:flex;align-items:center;gap:11px;margin-bottom:18px}
-.avatar{width:52px;height:52px;border-radius:50%;border:var(--border);background:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:0 0 auto;overflow:hidden}
+.avatar{width:52px;height:52px;border-radius:50%;border:var(--border);background:var(--surface);display:grid;place-items:center;font-size:22px;font-weight:800;flex:0 0 auto;overflow:hidden}
 .avatar.small{width:46px;height:46px;font-size:19px}
 .top .who{flex:1;min-width:0}.top .name{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
 .pill{display:inline-flex;align-items:center;gap:5px;background:var(--sky);border:var(--border);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;box-shadow:var(--shadow-sm)}
 .pencil{width:34px;height:34px;border-radius:50%;border:var(--border);background:var(--yellow);display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow-sm);flex:0 0 auto}
 
-/* week strip */
-.week{background:var(--paper);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:repeat(7,1fr);padding:10px 6px;margin-bottom:16px;text-align:center}
-.week .dow{font-size:10.5px;font-weight:800;letter-spacing:.4px;color:var(--muted)}
-.week .dnum{font-size:15px;font-weight:700;margin-top:5px;width:30px;height:30px;line-height:30px;margin-inline:auto;border-radius:50%}
-.week .today .dnum{background:var(--red);color:#fff;border:var(--border)}
 
 /* cards */
 .card{background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px;position:relative}
 .card h2{margin:0;font-size:19px;font-weight:850}
 .stars{color:#f5b921;font-size:15px;letter-spacing:2px}
-.card p{color:#44403a;line-height:1.9;font-size:14px;margin:10px 0}
+.card p{color:var(--muted);line-height:1.9;font-size:14px;margin:10px 0}
 .person-row{display:flex;align-items:center;gap:11px;margin:14px 0}
 .person-row .grow{flex:1;min-width:0}.person-row .name{font-weight:800}
 .person-row .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
 .boxes{display:flex;align-items:flex-start;gap:10px;justify-content:center;margin:16px 0 6px}
-.box{text-align:center}.box .num{background:#fff;border:var(--border);border-radius:12px;box-shadow:var(--shadow-sm);font-size:30px;font-weight:850;min-width:74px;padding:10px 6px}
+.box{text-align:center}.box .num{background:var(--surface);border:var(--border);border-radius:12px;box-shadow:var(--shadow-sm);font-size:30px;font-weight:850;min-width:74px;padding:10px 6px}
 .box .lbl{font-size:12px;color:var(--muted);margin-top:7px;font-weight:650}
 .colon{color:var(--red);font-size:26px;font-weight:900;padding-top:16px}
 .cta{display:block;width:100%;background:var(--yellow);border:var(--border);border-radius:13px;box-shadow:var(--shadow);padding:14px;font-size:16.5px;font-weight:850;margin-top:16px}
 .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.cta.white{background:#fff}.cta.red{background:var(--red);color:#fff}
+.cta.white{background:var(--surface)}.cta.red{background:var(--red);color:#fff}
 
 /* search + list like the sample */
 .search-row{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:0 14px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:0 14px}
 .search input{flex:1;border:0;outline:0;background:none;padding:13px 0;font-size:15px;min-width:0}
 .plus-btn{width:48px;height:48px;border-radius:50%;border:var(--border);background:var(--yellow);font-size:26px;font-weight:800;box-shadow:var(--shadow-sm);flex:0 0 auto;line-height:1}
 .list{background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
 .row-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1.5px solid #14141422;padding:13px 15px;text-align:start}
-.row-item:last-child{border-bottom:0}.row-item:active{background:#fff3d6}
+.row-item:last-child{border-bottom:0}.row-item:active{background:var(--surface)3d6}
 .row-item .grow{flex:1;min-width:0}.row-item .name{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-item .last{color:var(--muted);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-item .count{font-size:12px;font-weight:700;color:#8a6d00;white-space:nowrap}
@@ -89,23 +84,23 @@ button{cursor:pointer}
 .geo .half-red{position:absolute;bottom:8px;inset-inline-end:38px;width:58px;height:58px;background:var(--red);border:var(--border);border-radius:99px 99px 0 0}
 .geo .bar-sky{position:absolute;bottom:8px;inset-inline-end:88px;width:130px;height:42px;background:var(--blue);border:var(--border)}
 .geo .plus{position:absolute;font-size:34px;font-weight:900;color:var(--red)}
-.geo .big-avatar{position:absolute;top:104px;inset-inline-start:50%;transform:translateX(50%);width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:52px;box-shadow:var(--shadow)}
+.geo .big-avatar{position:absolute;top:104px;inset-inline-start:50%;transform:translateX(50%);width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);background:var(--surface);display:grid;place-items:center;font-size:52px;box-shadow:var(--shadow)}
 [dir=rtl] .geo .big-avatar{transform:translateX(50%)}
 .hero-text{text-align:center;font-size:23px;font-weight:850;line-height:1.75;margin:8px 8px 4px}
 .hero-text .hl{color:var(--red)}
 
 /* chat detail */
 .chat-top{display:flex;align-items:center;gap:11px;padding:14px 16px;background:var(--cream);border-bottom:var(--border);z-index:3}
-.icon-btn{width:42px;height:42px;border-radius:50%;border:var(--border);background:#fff;box-shadow:var(--shadow-sm);font-size:18px;font-weight:900;flex:0 0 auto}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:var(--border);background:var(--surface);box-shadow:var(--shadow-sm);font-size:18px;font-weight:900;flex:0 0 auto}
 .chat-top .grow{flex:1;min-width:0}.chat-top .name{font-weight:850;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-top .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
 #messages{flex:1;overflow-y:auto;padding:18px 16px 16px;display:flex;flex-direction:column;gap:7px}
-.day{align-self:center;background:#fff;border:var(--border);border-radius:99px;box-shadow:var(--shadow-sm);padding:4px 14px;font-size:12px;font-weight:750;margin:12px 0 6px}
-.msg{max-width:82%;background:#fff;border:var(--border);border-radius:17px;box-shadow:var(--shadow-sm);padding:9px 13px 6px;align-self:flex-start;overflow-wrap:anywhere}
-.msg.own{align-self:flex-end;background:var(--yellow)}
-.msg .sender{font-size:12.5px;font-weight:800;color:#b3541e;margin-bottom:3px}.msg.own .sender{display:none}
+.day{align-self:center;background:var(--surface);border:var(--border);border-radius:99px;box-shadow:var(--shadow-sm);padding:4px 14px;font-size:12px;font-weight:750;margin:12px 0 6px}
+.msg{max-width:82%;background:var(--surface);border:var(--border);border-radius:17px;box-shadow:var(--shadow-sm);padding:9px 13px 6px;align-self:flex-start;overflow-wrap:anywhere}
+.msg.own{align-self:flex-end;background:var(--yellow);color:var(--on-yellow)}
+.msg .sender{font-size:12.5px;font-weight:800;color:#b3541e;margin-bottom:3px}.msg.own .sender{display:none}.msg.own .time{color:#55504a}
 .msg .text{white-space:pre-wrap;line-height:1.8;font-size:15px}
-.msg .time{font-size:11px;color:#55504a;text-align:end;margin-top:4px;font-weight:650}
+.msg .time{font-size:11px;color:var(--muted);text-align:end;margin-top:4px;font-weight:650}
 .msg .media{background:var(--sky);border:var(--border);border-radius:11px;padding:8px 10px;margin-bottom:6px;font-size:13px;font-weight:700}
 mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
 .composer{display:flex;gap:9px;align-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--cream);border-top:var(--border)}
@@ -118,9 +113,25 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
 .sheet{position:absolute;inset-inline:0;bottom:0;background:var(--cream);border-top:3px solid var(--ink);border-radius:26px 26px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto}
 .sheet h2{margin:0 0 4px;font-size:20px;font-weight:850}
 .sheet label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
-.sheet input,.sheet select{width:100%;background:#fff;border:var(--border);border-radius:13px;box-shadow:var(--shadow-sm);padding:12px 14px;outline:0}
+.sheet input,.sheet select{width:100%;background:var(--surface);border:var(--border);border-radius:13px;box-shadow:var(--shadow-sm);padding:12px 14px;outline:0}
 .sheet .hint{color:var(--muted);font-size:12.5px;line-height:1.9;margin-top:12px}
-#toast{position:absolute;top:16px;inset-inline:18px;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;display:none;z-index:20;box-shadow:var(--shadow);line-height:1.8}
+#toast{position:absolute;top:16px;inset-inline:18px;background:var(--ink);color:var(--cream);border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;display:none;z-index:20;box-shadow:var(--shadow);line-height:1.8}
+
+[data-theme="dark"]{--cream:#171512;--paper:#221f1b;--surface:#2b2823;--ink:#f3ead8;--muted:#ada294;--sky:#1e3d4c;--body:#0c0b09}
+[data-theme="dark"] .phone{background-image:radial-gradient(#f3ead81c 1.2px,transparent 1.3px)}
+[data-theme="dark"] .msg.own,[data-theme="dark"] .cta,[data-theme="dark"] .fab,[data-theme="dark"] .plus-btn,[data-theme="dark"] .send-btn,[data-theme="dark"] .bottom-nav button.active,[data-theme="dark"] .pencil{color:var(--on-yellow)}
+[data-theme="dark"] .cta.white,[data-theme="dark"] .cta.red{color:var(--ink)}
+[data-theme="dark"] .cta.red{color:#fff}
+.icon{width:19px;height:19px;flex:0 0 auto;vertical-align:-4px}
+.icon-lg{width:54px;height:54px;stroke-width:1.8}
+.star-icon{width:15px;height:15px;color:#f5a623;vertical-align:-2px}
+.stars{display:inline-flex;gap:2px}
+.stars .star-icon{width:17px;height:17px}
+.avatar .icon{width:27px;height:27px}
+.search .icon{color:var(--muted)}
+.bottom-nav .icon{width:18px;height:18px}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:var(--border);background:var(--surface);color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow-sm);flex:0 0 auto}
+.theme-btn .icon{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -130,15 +141,15 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
   <!-- HOME -->
   <section class="screen" id="screen-home">
     <div class="top">
-      <div class="avatar">👤</div>
+      <div class="avatar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
       <div class="who"><div class="name" id="homeName">علی</div><div class="sub">همیشه برنده‌ای!</div></div>
-      <span class="pill">⭐ <span id="homeStars">۰</span> پیام</span>
-      <button class="pencil" onclick="openSheet()" title="بکاپ جدید">✏️</button>
+      <span class="pill"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> <span id="homeStars">۰</span> پیام</span>
+      <button class="theme-btn" onclick="toggleTheme()" title="حالت شب و روز" aria-label="حالت شب و روز"></button>
+      <button class="pencil" onclick="openSheet()" title="بکاپ جدید"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
     </div>
-    <div class="week" id="week"></div>
-    <div class="card">
+        <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <h2>بکاپ چت‌ها</h2><span class="stars">★★★★★</span>
+        <h2>بکاپ چت‌ها</h2><span class="stars"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span>
       </div>
       <p>از چت هر شخص یک بکاپ کامل بگیر؛ با تاریخ و ساعت. هر بار فقط پیام‌های جدید اضافه می‌شوند و هیچ چتی با چت دیگری قاطی نمی‌شود.</p>
       <div class="person-row" id="latestRow"></div>
@@ -161,13 +172,14 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
   <!-- CHATS -->
   <section class="screen" id="screen-chats">
     <div class="top">
-      <div class="avatar">👤</div>
+      <div class="avatar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
       <div class="who"><div class="name" id="chatsName">علی</div><div class="sub">همیشه برنده‌ای!</div></div>
-      <span class="pill">⭐ <span id="chatsStars">۰</span> پیام</span>
-      <button class="pencil" onclick="openSheet()" title="بکاپ جدید">✏️</button>
+      <span class="pill"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> <span id="chatsStars">۰</span> پیام</span>
+      <button class="theme-btn" onclick="toggleTheme()" title="حالت شب و روز" aria-label="حالت شب و روز"></button>
+      <button class="pencil" onclick="openSheet()" title="بکاپ جدید"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
     </div>
     <div class="search-row">
-      <div class="search"><span>🔍</span><input id="contactSearch" placeholder="جست‌وجو…"></div>
+      <div class="search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg><input id="contactSearch" placeholder="جست‌وجو…"></div>
       <button class="plus-btn" onclick="openSheet()">+</button>
     </div>
     <div class="list" id="contacts"></div>
@@ -176,15 +188,15 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
   <!-- CHAT DETAIL -->
   <section class="screen chat-screen" id="screen-chat">
     <div class="chat-top">
-      <button class="icon-btn" onclick="show('chats')">→</button>
+      <button class="icon-btn" onclick="show('chats')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
       <div class="avatar small" id="chatAvatar">؟</div>
       <div class="grow"><div class="name" id="chatName">چت</div><div class="sub" id="chatMeta"></div></div>
-      <button class="icon-btn" onclick="exportActive()" title="خروجی این چت">⬇</button>
-      <button class="icon-btn" onclick="deleteActive()" title="حذف بکاپ">🗑</button>
+      <button class="icon-btn" onclick="exportActive()" title="خروجی این چت"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button>
+      <button class="icon-btn" onclick="deleteActive()" title="حذف بکاپ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
     </div>
     <div id="messages"></div>
     <div class="composer">
-      <div class="search"><span>🔍</span><input id="msgSearch" placeholder="جست‌وجو در این چت…"></div>
+      <div class="search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg><input id="msgSearch" placeholder="جست‌وجو در این چت…"></div>
       <button class="send-btn" onclick="openSheet(activeId)" title="اضافه‌کردن پیام‌های جدید">+</button>
     </div>
   </section>
@@ -196,8 +208,8 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
       <div class="shape bar-red"></div><div class="grid-dots"></div><div class="bar-sky"></div>
       <div class="tri-line"></div><div class="half-red"></div>
       <div class="plus" style="bottom:88px;inset-inline-start:22px">+</div>
-      <div class="plus" style="top:150px;inset-inline-end:26px;color:var(--ink)">✦</div>
-      <div class="big-avatar">💬</div>
+      <div class="plus" style="top:150px;inset-inline-end:26px;color:var(--ink)">+</div>
+      <div class="big-avatar"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
     </div>
     <div class="hero-text" id="heroText">هنوز بکاپی نگرفته‌ای!</div>
     <button class="cta" style="max-width:320px;margin-inline:auto" onclick="show('chats')">ببین چه خبره</button>
@@ -217,15 +229,15 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
 
   <button class="fab" id="fab" onclick="openSheet()">+</button>
   <nav class="bottom-nav" id="bottomNav">
-    <button data-nav="chats" onclick="show('chats')">👥 چت‌ها</button>
-    <button data-nav="home" onclick="show('home')">🏠 خانه</button>
-    <button data-nav="stats" onclick="show('stats')">📊 آمار</button>
+    <button data-nav="chats" onclick="show('chats')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> چت‌ها</button>
+    <button data-nav="home" onclick="show('home')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg> خانه</button>
+    <button data-nav="stats" onclick="show('stats')"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17V5"/></svg> آمار</button>
   </nav>
 
   <!-- IMPORT SHEET -->
   <div class="sheet-back" id="sheetBack" onclick="if(event.target===this)closeSheet()">
     <div class="sheet">
-      <h2>بکاپ جدید ⭐</h2>
+      <h2>بکاپ جدید</h2>
       <div style="color:var(--muted);font-size:13px">فایل خروجی چت را بده؛ فقط پیام‌های جدید اضافه می‌شوند.</div>
       <label>اسم شما در چت‌ها</label>
       <input id="myName" placeholder="مثلاً علی">
@@ -257,6 +269,21 @@ let activeId=null,current='home';
 const $=id=>document.getElementById(id);
 $('myName').value=state.myName||'';
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const ICON={
+ star:'<svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>',
+ message:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+ clip:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+ dots:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>',
+ moon:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+ sun:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+};
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  localStorage.setItem('chatArchiveTheme',t);
+  document.querySelectorAll('.theme-btn').forEach(b=>b.innerHTML=t==='dark'?ICON.sun:ICON.moon);
+}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+applyTheme(localStorage.getItem('chatArchiveTheme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 function save(){state.myName=$('myName').value.trim();localStorage.setItem(KEY,JSON.stringify(state))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
@@ -275,18 +302,7 @@ function show(name){
   $('fab').style.display=(name==='chats'||name==='home')?'block':'none';
   render();
 }
-function renderWeek(){
-  const now=new Date(),day=(now.getDay()+1)%7; // Saturday first
-  const start=new Date(now);start.setDate(now.getDate()-day);
-  const names=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
-  $('week').innerHTML=names.map((n,i)=>{
-    const d=new Date(start);d.setDate(start.getDate()+i);
-    const num=new Intl.DateTimeFormat('fa-IR',{day:'numeric'}).format(d);
-    return `<div class="${i===day?'today':''}"><div class="dow">${n.slice(0,3)}</div><div class="dnum">${num}</div></div>`;
-  }).join('');
-}
 function render(){
-  renderWeek();
   const name=state.myName||'علی';
   $('homeName').textContent=name;$('chatsName').textContent=name;
   $('homeStars').textContent=fa(totalMsgs());$('chatsStars').textContent=fa(totalMsgs());
@@ -297,8 +313,8 @@ function render(){
   $('statApps').textContent=fa(apps);$('statMedia').textContent=fa(media);
   const latest=[...state.contacts].sort((a,b)=>(b.messages.at(-1)?.ts||0)-(a.messages.at(-1)?.ts||0))[0];
   $('latestRow').innerHTML=latest
-    ?`<div class="avatar small">${esc(latest.name.slice(0,1))}</div><div class="grow"><div class="name">${esc(latest.name)}</div><div class="sub">⭐ ${fa(latest.messages.length)} پیام · ${latest.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</div></div><span class="pill">آخرین بکاپ</span>`
-    :`<div class="avatar small">💬</div><div class="grow"><div class="name">هنوز بکاپی نیست</div><div class="sub">⭐ اولین بکاپت را بگیر!</div></div>`;
+    ?`<div class="avatar small">${esc(latest.name.slice(0,1))}</div><div class="grow"><div class="name">${esc(latest.name)}</div><div class="sub"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(latest.messages.length)} پیام · ${latest.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</div></div><span class="pill">آخرین بکاپ</span>`
+    :`<div class="avatar small">${ICON.message}</div><div class="grow"><div class="name">هنوز بکاپی نیست</div><div class="sub"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> اولین بکاپت را بگیر!</div></div>`;
   $('heroText').innerHTML=totalMsgs()
     ?`<span class="hl">${esc(name)}</span> تا امروز<br>${fa(totalMsgs())} پیام را بکاپ گرفته است!`
     :'هنوز بکاپی نگرفته‌ای!';
@@ -314,8 +330,8 @@ function renderContacts(){
     return `<button class="row-item" onclick="openChat('${c.id}')">
       <div class="avatar small">${esc(c.name.slice(0,1))}</div>
       <div class="grow"><div class="name">${esc(c.name)}</div>
-      <div class="last">⭐ ${fa(c.messages.length)} پیام · ${esc(last?.text||last?.mediaName||'')}</div></div>
-      <span class="count">${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</span><span class="kebab">⋮</span>
+      <div class="last"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(c.messages.length)} پیام · ${esc(last?.text||last?.mediaName||'')}</div></div>
+      <span class="count">${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</span><span class="kebab">${ICON.dots}</span>
     </button>`;
   }).join(''):'<div class="empty">هنوز چتی بکاپ گرفته نشده است.<br>دکمه‌ی زرد + را بزن و اولین بکاپ را بگیر.</div>';
 }
@@ -323,7 +339,7 @@ function openChat(id){activeId=id;$('msgSearch').value='';show('chat')}
 function renderChat(){
   const c=state.contacts.find(x=>x.id===activeId);if(!c)return;
   $('chatName').textContent=c.name;$('chatAvatar').textContent=c.name.slice(0,1);
-  $('chatMeta').textContent=`${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'} · ⭐ ${fa(c.messages.length)} پیام`;
+  $('chatMeta').textContent=`${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'} · <svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(c.messages.length)} پیام`;
   const q=$('msgSearch').value.trim();
   const msgs=q?c.messages.filter(m=>(m.text+' '+m.sender).includes(q)):c.messages;
   let html=q?`<div class="day">${fa(msgs.length)} نتیجه برای «${esc(q)}»</div>`:'',day='';
@@ -333,7 +349,7 @@ function renderChat(){
     let text=esc(m.text);
     if(q)text=text.split(esc(q)).join(`<mark>${esc(q)}</mark>`);
     const own=state.myName&&m.sender===state.myName;
-    html+=`<div class="msg ${own?'own':''}"><div class="sender">${esc(m.sender)}</div>${m.mediaName?`<div class="media">📎 ${esc(m.mediaName)}</div>`:''}<div class="text">${text}</div><div class="time">${fmtTime(m.ts)}</div></div>`;
+    html+=`<div class="msg ${own?'own':''}"><div class="sender">${esc(m.sender)}</div>${m.mediaName?`<div class="media">${ICON.clip} ${esc(m.mediaName)}</div>`:''}<div class="text">${text}</div><div class="time">${fmtTime(m.ts)}</div></div>`;
   }
   $('messages').innerHTML=html||'<div class="empty">پیامی پیدا نشد.</div>';
   if(!q)$('messages').scrollTop=$('messages').scrollHeight;
@@ -407,7 +423,7 @@ async function importFiles(){
     activeId=contact.id;totalNew+=added;totalDup+=dup;
   }
   save();closeSheet();show('chat');
-  toast(`تمام شد ⭐ ${fa(totalNew)} پیام جدید اضافه شد، ${fa(totalDup)} پیام تکراری رد شد.`);
+  toast(`تمام شد <svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(totalNew)} پیام جدید اضافه شد، ${fa(totalDup)} پیام تکراری رد شد.`);
 }
 function download(name,obj){
   const content=JSON.stringify(obj,null,2);
@@ -429,7 +445,7 @@ function demo(){
   const demo={id:'demo',name:'سپیده (نمونه)',platform:'telegram',messages:[
     {ts:now-86400000,sender:'سپیده (نمونه)',text:'سلام! این فضای بکاپ چته.'},
     {ts:now-86300000,sender:me,text:'سلام، تاریخ و ساعت همه‌ی پیام‌ها حفظ می‌شه.'},
-    {ts:now-3600000,sender:'سپیده (نمونه)',text:'هر بار فقط پیام‌های جدید اضافه می‌شن و تکراری‌ها حذف می‌شن ⭐'}
+    {ts:now-3600000,sender:'سپیده (نمونه)',text:'هر بار فقط پیام‌های جدید اضافه می‌شن و تکراری‌ها حذف می‌شن'}
   ]};
   state.contacts=state.contacts.filter(c=>c.id!=='demo');state.contacts.push(demo);
   activeId='demo';save();show('chat');
