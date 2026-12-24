@@ -2,120 +2,351 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chat Archive — بکاپ چت‌ها</title>
-<meta name="description" content="بکاپ جدا برای هر شخص، با فضای شبیه تلگرام و واتس‌اپ و اضافه‌شدن فقط پیام‌های جدید.">
+<meta name="description" content="بکاپ جدا برای هر شخص، با تاریخ و ساعت و اضافه‌شدن فقط پیام‌های جدید.">
 <style>
-:root{--bg:#0e1621;--panel:#17212b;--panel2:#1f2c3a;--text:#f5f5f5;--muted:#8a9ba8;--accent:#2aabee;--own:#2b5278;--other:#182533;--danger:#e53935;--wa-bg:#0b141a;--wa-panel:#111b21;--wa-own:#005c4b;--wa-other:#202c33}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--accent);color:#fff}
-button.ghost{background:var(--panel2);color:var(--text)}button.danger{background:var(--danger)}
-input,select{background:var(--panel2);color:var(--text);border:1px solid #2b3a4a;border-radius:10px;padding:9px 12px;width:100%}
-.app{display:grid;grid-template-columns:340px 1fr;height:100dvh}
-aside{background:var(--panel);border-inline-end:1px solid #00000055;display:flex;flex-direction:column;min-height:0}
-.head{padding:16px;border-bottom:1px solid #00000044}.head h1{font-size:20px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}
-.tools{padding:12px;display:grid;gap:8px;border-bottom:1px solid #00000044}.row{display:flex;gap:8px}.row>*{flex:1}
-#contacts{overflow:auto;flex:1}.contact{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:none;color:var(--text);border-radius:0;padding:13px 16px;border-bottom:1px solid #00000033}
-.contact:hover,.contact.active{background:var(--panel2)}.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2aabee,#7b61ff);display:grid;place-items:center;font-weight:700;flex:0 0 auto}
-.contact .meta{min-width:0;flex:1}.contact .name{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.contact .last{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-.badge{font-size:11px;background:var(--panel2);border:1px solid #33475c;padding:2px 7px;border-radius:99px;color:var(--muted)}
-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(circle at 20% 10%,#16283a,#0e1621 55%)}
-main.whatsapp{background:var(--wa-bg)}
-.chat-head{padding:12px 18px;background:var(--panel);display:flex;align-items:center;gap:12px;border-bottom:1px solid #00000055}
-main.whatsapp .chat-head{background:var(--wa-panel)}
-.chat-head .grow{flex:1;min-width:0}.chat-head h2{font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#messages{overflow:auto;flex:1;padding:22px clamp(12px,6vw,90px);display:flex;flex-direction:column;gap:4px}
-.day{align-self:center;background:#1c2b3acc;color:#dbe7f0;padding:5px 12px;border-radius:99px;font-size:12px;margin:14px 0 8px}
-.msg{max-width:min(72%,620px);padding:8px 11px 6px;border-radius:14px;background:var(--other);align-self:flex-start;box-shadow:0 1px 2px #0006;overflow-wrap:anywhere}
-.msg.own{align-self:flex-end;background:var(--own);border-bottom-left-radius:5px}.msg:not(.own){border-bottom-right-radius:5px}
-main.whatsapp .msg{background:var(--wa-other);border-radius:8px}main.whatsapp .msg.own{background:var(--wa-own)}
-.sender{color:#65b9f4;font-size:13px;font-weight:650;margin-bottom:3px}.own .sender{display:none}
-.text{white-space:pre-wrap;line-height:1.65}.time{color:#b9c9d6aa;font-size:11px;text-align:end;margin-top:3px}
-.media{background:#00000033;border-radius:9px;padding:9px;margin-bottom:5px;color:#cfe5f5;font-size:13px}
-.empty{margin:auto;text-align:center;color:var(--muted);max-width:520px;line-height:2;padding:24px}
-#status{padding:9px 16px;background:#12334d;color:#d9f1ff;display:none;font-size:14px}
-mark{background:#ffe082;color:#111;border-radius:3px}
-@media(max-width:760px){.app{grid-template-columns:1fr}aside{display:none}aside.open{display:flex;position:fixed;inset:0;z-index:5}.msg{max-width:88%}#menuBtn{display:block!important}}
-#menuBtn{display:none}
+:root{
+  --cream:#fff8ec;--paper:#fffdf7;--ink:#141414;--muted:#6f6a61;
+  --yellow:#ffd21f;--red:#ff4b4b;--green:#57c84b;--blue:#8fd8f2;--sky:#cdeffd;
+  --border:2px solid var(--ink);--shadow:4px 4px 0 var(--ink);--shadow-sm:2.5px 2.5px 0 var(--ink);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f5b921;color:var(--ink);
+  background-image:radial-gradient(#0000002b 1.4px,transparent 1.5px);background-size:22px 22px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.phone{max-width:480px;margin:0 auto;height:100dvh;background:var(--cream);position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background-image:radial-gradient(#14141414 1.2px,transparent 1.3px);background-size:20px 20px}
+@media(min-width:560px){.phone{height:min(100dvh,920px);margin-top:18px;border:3px solid var(--ink);border-radius:36px;box-shadow:8px 8px 0 #00000055}}
+.screen{flex:1;overflow-y:auto;padding:18px 18px 110px;display:none;scrollbar-width:thin}
+.screen.active{display:block}
+.screen.chat-screen{padding:0 0 0;display:none;flex-direction:column;overflow:hidden}
+.screen.chat-screen.active{display:flex}
+
+/* header like the sample */
+.top{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.avatar{width:52px;height:52px;border-radius:50%;border:var(--border);background:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:0 0 auto;overflow:hidden}
+.avatar.small{width:46px;height:46px;font-size:19px}
+.top .who{flex:1;min-width:0}.top .name{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--sky);border:var(--border);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;box-shadow:var(--shadow-sm)}
+.pencil{width:34px;height:34px;border-radius:50%;border:var(--border);background:var(--yellow);display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow-sm);flex:0 0 auto}
+
+/* week strip */
+.week{background:var(--paper);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:repeat(7,1fr);padding:10px 6px;margin-bottom:16px;text-align:center}
+.week .dow{font-size:10.5px;font-weight:800;letter-spacing:.4px;color:var(--muted)}
+.week .dnum{font-size:15px;font-weight:700;margin-top:5px;width:30px;height:30px;line-height:30px;margin-inline:auto;border-radius:50%}
+.week .today .dnum{background:var(--red);color:#fff;border:var(--border)}
+
+/* cards */
+.card{background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px;position:relative}
+.card h2{margin:0;font-size:19px;font-weight:850}
+.stars{color:#f5b921;font-size:15px;letter-spacing:2px}
+.card p{color:#44403a;line-height:1.9;font-size:14px;margin:10px 0}
+.person-row{display:flex;align-items:center;gap:11px;margin:14px 0}
+.person-row .grow{flex:1;min-width:0}.person-row .name{font-weight:800}
+.person-row .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.boxes{display:flex;align-items:flex-start;gap:10px;justify-content:center;margin:16px 0 6px}
+.box{text-align:center}.box .num{background:#fff;border:var(--border);border-radius:12px;box-shadow:var(--shadow-sm);font-size:30px;font-weight:850;min-width:74px;padding:10px 6px}
+.box .lbl{font-size:12px;color:var(--muted);margin-top:7px;font-weight:650}
+.colon{color:var(--red);font-size:26px;font-weight:900;padding-top:16px}
+.cta{display:block;width:100%;background:var(--yellow);border:var(--border);border-radius:13px;box-shadow:var(--shadow);padding:14px;font-size:16.5px;font-weight:850;margin-top:16px}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.cta.white{background:#fff}.cta.red{background:var(--red);color:#fff}
+
+/* search + list like the sample */
+.search-row{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:0 14px}
+.search input{flex:1;border:0;outline:0;background:none;padding:13px 0;font-size:15px;min-width:0}
+.plus-btn{width:48px;height:48px;border-radius:50%;border:var(--border);background:var(--yellow);font-size:26px;font-weight:800;box-shadow:var(--shadow-sm);flex:0 0 auto;line-height:1}
+.list{background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.row-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1.5px solid #14141422;padding:13px 15px;text-align:start}
+.row-item:last-child{border-bottom:0}.row-item:active{background:#fff3d6}
+.row-item .grow{flex:1;min-width:0}.row-item .name{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-item .last{color:var(--muted);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-item .count{font-size:12px;font-weight:700;color:#8a6d00;white-space:nowrap}
+.kebab{font-size:19px;font-weight:900;padding:4px 2px;color:var(--ink)}
+.empty{text-align:center;padding:38px 20px;color:var(--muted);line-height:2}
+
+/* FAB + bottom nav like the sample */
+.fab{position:absolute;bottom:96px;inset-inline-end:20px;width:66px;height:66px;border-radius:50%;border:3px solid var(--ink);background:var(--yellow);font-size:36px;font-weight:800;box-shadow:var(--shadow);z-index:6;line-height:1}
+.fab:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.bottom-nav{position:absolute;bottom:16px;inset-inline:16px;background:var(--paper);border:var(--border);border-radius:99px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px;z-index:6}
+.bottom-nav button{background:none;border:0;border-radius:99px;padding:9px 4px;font-weight:750;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.bottom-nav button.active{background:var(--yellow);border:var(--border)}
+
+/* geometric hero like the middle screen */
+.geo{position:relative;height:300px;margin:6px 0 4px}
+.geo .shape{position:absolute;border:var(--border)}
+.geo .sq-green{width:86px;height:86px;background:var(--green);top:8px;inset-inline-end:52px}
+.geo .tri-blue{width:0;height:0;border-inline-start:52px solid transparent;border-inline-end:52px solid transparent;border-bottom:74px solid #5b8def;background:none;top:64px;inset-inline-end:118px}
+.geo .bar-red{width:18px;height:150px;background:var(--red);top:34px;inset-inline-end:14px}
+.geo .bar-yellow{width:110px;height:34px;background:var(--yellow);top:14px;inset-inline-start:8px}
+.geo .grid-dots{position:absolute;bottom:16px;inset-inline-start:10px;width:120px;height:86px;background-image:radial-gradient(var(--ink) 1.6px,transparent 1.7px);background-size:16px 16px;border:0}
+.geo .tri-line{position:absolute;bottom:26px;inset-inline-end:96px;width:0;height:0;border-inline-start:46px solid transparent;border-inline-end:46px solid transparent;border-bottom:76px solid var(--ink)}
+.geo .tri-line::after{content:"";position:absolute;top:5px;inset-inline-start:-40px;border-inline-start:40px solid transparent;border-inline-end:40px solid transparent;border-bottom:66px solid var(--cream)}
+.geo .half-red{position:absolute;bottom:8px;inset-inline-end:38px;width:58px;height:58px;background:var(--red);border:var(--border);border-radius:99px 99px 0 0}
+.geo .bar-sky{position:absolute;bottom:8px;inset-inline-end:88px;width:130px;height:42px;background:var(--blue);border:var(--border)}
+.geo .plus{position:absolute;font-size:34px;font-weight:900;color:var(--red)}
+.geo .big-avatar{position:absolute;top:104px;inset-inline-start:50%;transform:translateX(50%);width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:52px;box-shadow:var(--shadow)}
+[dir=rtl] .geo .big-avatar{transform:translateX(50%)}
+.hero-text{text-align:center;font-size:23px;font-weight:850;line-height:1.75;margin:8px 8px 4px}
+.hero-text .hl{color:var(--red)}
+
+/* chat detail */
+.chat-top{display:flex;align-items:center;gap:11px;padding:14px 16px;background:var(--cream);border-bottom:var(--border);z-index:3}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:var(--border);background:#fff;box-shadow:var(--shadow-sm);font-size:18px;font-weight:900;flex:0 0 auto}
+.chat-top .grow{flex:1;min-width:0}.chat-top .name{font-weight:850;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-top .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+#messages{flex:1;overflow-y:auto;padding:18px 16px 16px;display:flex;flex-direction:column;gap:7px}
+.day{align-self:center;background:#fff;border:var(--border);border-radius:99px;box-shadow:var(--shadow-sm);padding:4px 14px;font-size:12px;font-weight:750;margin:12px 0 6px}
+.msg{max-width:82%;background:#fff;border:var(--border);border-radius:17px;box-shadow:var(--shadow-sm);padding:9px 13px 6px;align-self:flex-start;overflow-wrap:anywhere}
+.msg.own{align-self:flex-end;background:var(--yellow)}
+.msg .sender{font-size:12.5px;font-weight:800;color:#b3541e;margin-bottom:3px}.msg.own .sender{display:none}
+.msg .text{white-space:pre-wrap;line-height:1.8;font-size:15px}
+.msg .time{font-size:11px;color:#55504a;text-align:end;margin-top:4px;font-weight:650}
+.msg .media{background:var(--sky);border:var(--border);border-radius:11px;padding:8px 10px;margin-bottom:6px;font-size:13px;font-weight:700}
+mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
+.composer{display:flex;gap:9px;align-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--cream);border-top:var(--border)}
+.composer .search{border-radius:99px}
+.send-btn{width:52px;height:52px;border-radius:50%;border:var(--border);background:var(--yellow);box-shadow:var(--shadow-sm);font-size:23px;font-weight:900;flex:0 0 auto}
+
+/* import sheet */
+.sheet-back{position:absolute;inset:0;background:#14141488;display:none;z-index:10}
+.sheet-back.open{display:block}
+.sheet{position:absolute;inset-inline:0;bottom:0;background:var(--cream);border-top:3px solid var(--ink);border-radius:26px 26px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto}
+.sheet h2{margin:0 0 4px;font-size:20px;font-weight:850}
+.sheet label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
+.sheet input,.sheet select{width:100%;background:#fff;border:var(--border);border-radius:13px;box-shadow:var(--shadow-sm);padding:12px 14px;outline:0}
+.sheet .hint{color:var(--muted);font-size:12.5px;line-height:1.9;margin-top:12px}
+#toast{position:absolute;top:16px;inset-inline:18px;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;display:none;z-index:20;box-shadow:var(--shadow);line-height:1.8}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside id="sidebar">
-    <div class="head"><h1>💬 Chat Archive</h1><div class="muted">بکاپ جدا برای هر شخص؛ فقط پیام‌های جدید اضافه می‌شوند.</div></div>
-    <div class="tools">
-      <input id="myName" placeholder="اسم شما در چت‌ها (برای تشخیص پیام‌های خودتان)">
-      <input id="contactName" placeholder="اسم شخص (اختیاری؛ اگر خالی باشد از فایل خوانده می‌شود)">
-      <select id="platform"><option value="auto">تشخیص خودکار تلگرام / واتس‌اپ</option><option value="telegram">تلگرام</option><option value="whatsapp">واتس‌اپ</option></select>
-      <input id="file" type="file" accept=".json,.txt,.html,.htm" multiple>
-      <div class="row"><button id="importBtn">＋ بکاپ بگیر / پیام‌های جدید را اضافه کن</button></div>
-      <div class="row"><button class="ghost" id="demoBtn">نمایش نمونه</button><button class="ghost" id="exportAllBtn">خروجی همه</button></div>
-      <input id="search" placeholder="جست‌وجو در چت انتخاب‌شده…">
-      <div class="muted">تلگرام: خروجی JSON از Telegram Desktop ‏(result.json)‎<br>واتس‌اپ: خروجی متنی چت ‏(.txt)‎<br>داده‌ها فقط روی همین دستگاه ذخیره می‌شوند.</div>
+<div class="phone" id="phone">
+  <div id="toast"></div>
+
+  <!-- HOME -->
+  <section class="screen" id="screen-home">
+    <div class="top">
+      <div class="avatar">👤</div>
+      <div class="who"><div class="name" id="homeName">علی</div><div class="sub">همیشه برنده‌ای!</div></div>
+      <span class="pill">⭐ <span id="homeStars">۰</span> پیام</span>
+      <button class="pencil" onclick="openSheet()" title="بکاپ جدید">✏️</button>
     </div>
-    <div id="contacts"></div>
-  </aside>
-  <main id="main">
-    <div class="chat-head">
-      <button class="ghost" id="menuBtn">☰</button>
-      <div class="avatar" id="headAvatar">؟</div>
-      <div class="grow"><h2 id="headName">یک چت را انتخاب کنید</h2><div class="muted" id="headMeta">یا از پنل کناری فایل بکاپ وارد کنید</div></div>
-      <button class="ghost" id="exportBtn">خروجی این چت</button>
-      <button class="danger" id="deleteBtn">حذف</button>
+    <div class="week" id="week"></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <h2>بکاپ چت‌ها</h2><span class="stars">★★★★★</span>
+      </div>
+      <p>از چت هر شخص یک بکاپ کامل بگیر؛ با تاریخ و ساعت. هر بار فقط پیام‌های جدید اضافه می‌شوند و هیچ چتی با چت دیگری قاطی نمی‌شود.</p>
+      <div class="person-row" id="latestRow"></div>
+      <div class="boxes">
+        <div class="box"><div class="num" id="statChats">۰</div><div class="lbl">چت</div></div>
+        <div class="colon">:</div>
+        <div class="box"><div class="num" id="statMsgs">۰</div><div class="lbl">پیام</div></div>
+        <div class="colon">:</div>
+        <div class="box"><div class="num" id="statApps">۰</div><div class="lbl">برنامه</div></div>
+      </div>
+      <button class="cta" onclick="openSheet()">بکاپ جدید بگیرم!</button>
     </div>
-    <div id="status"></div>
-    <div id="messages"><div class="empty">هنوز چتی انتخاب نشده است.<br>فایل خروجی تلگرام یا واتس‌اپ را وارد کنید؛ هر شخص بکاپ جدا می‌گیرد و در واردکردن بعدی فقط پیام‌های جدید اضافه می‌شوند.</div></div>
-  </main>
+    <div class="card">
+      <h2>چطور کار می‌کند؟</h2>
+      <p>۱. از تلگرام یا واتس‌اپ خروجی چت بگیر.<br>۲. فایل را اینجا وارد کن.<br>۳. دفعه‌ی بعد همان فایل جدید را بده؛ فقط پیام‌های تازه اضافه می‌شوند.</p>
+      <button class="cta white" onclick="show('chats')">دیدن چت‌هایم</button>
+    </div>
+  </section>
+
+  <!-- CHATS -->
+  <section class="screen" id="screen-chats">
+    <div class="top">
+      <div class="avatar">👤</div>
+      <div class="who"><div class="name" id="chatsName">علی</div><div class="sub">همیشه برنده‌ای!</div></div>
+      <span class="pill">⭐ <span id="chatsStars">۰</span> پیام</span>
+      <button class="pencil" onclick="openSheet()" title="بکاپ جدید">✏️</button>
+    </div>
+    <div class="search-row">
+      <div class="search"><span>🔍</span><input id="contactSearch" placeholder="جست‌وجو…"></div>
+      <button class="plus-btn" onclick="openSheet()">+</button>
+    </div>
+    <div class="list" id="contacts"></div>
+  </section>
+
+  <!-- CHAT DETAIL -->
+  <section class="screen chat-screen" id="screen-chat">
+    <div class="chat-top">
+      <button class="icon-btn" onclick="show('chats')">→</button>
+      <div class="avatar small" id="chatAvatar">؟</div>
+      <div class="grow"><div class="name" id="chatName">چت</div><div class="sub" id="chatMeta"></div></div>
+      <button class="icon-btn" onclick="exportActive()" title="خروجی این چت">⬇</button>
+      <button class="icon-btn" onclick="deleteActive()" title="حذف بکاپ">🗑</button>
+    </div>
+    <div id="messages"></div>
+    <div class="composer">
+      <div class="search"><span>🔍</span><input id="msgSearch" placeholder="جست‌وجو در این چت…"></div>
+      <button class="send-btn" onclick="openSheet(activeId)" title="اضافه‌کردن پیام‌های جدید">+</button>
+    </div>
+  </section>
+
+  <!-- STATS / GEOMETRIC HERO -->
+  <section class="screen" id="screen-stats">
+    <div class="geo" aria-hidden="true">
+      <div class="shape bar-yellow"></div><div class="shape tri-blue"></div><div class="shape sq-green"></div>
+      <div class="shape bar-red"></div><div class="grid-dots"></div><div class="bar-sky"></div>
+      <div class="tri-line"></div><div class="half-red"></div>
+      <div class="plus" style="bottom:88px;inset-inline-start:22px">+</div>
+      <div class="plus" style="top:150px;inset-inline-end:26px;color:var(--ink)">✦</div>
+      <div class="big-avatar">💬</div>
+    </div>
+    <div class="hero-text" id="heroText">هنوز بکاپی نگرفته‌ای!</div>
+    <button class="cta" style="max-width:320px;margin-inline:auto" onclick="show('chats')">ببین چه خبره</button>
+    <div class="card" style="margin-top:22px">
+      <h2>آمار بکاپ‌ها</h2>
+      <div class="boxes">
+        <div class="box"><div class="num" id="statChats2">۰</div><div class="lbl">چت</div></div>
+        <div class="colon">:</div>
+        <div class="box"><div class="num" id="statMsgs2">۰</div><div class="lbl">پیام</div></div>
+        <div class="colon">:</div>
+        <div class="box"><div class="num" id="statMedia">۰</div><div class="lbl">رسانه</div></div>
+      </div>
+      <button class="cta white" onclick="exportAll()">خروجی همه‌ی بکاپ‌ها</button>
+      <button class="cta white" onclick="demo()">نمایش نمونه</button>
+    </div>
+  </section>
+
+  <button class="fab" id="fab" onclick="openSheet()">+</button>
+  <nav class="bottom-nav" id="bottomNav">
+    <button data-nav="chats" onclick="show('chats')">👥 چت‌ها</button>
+    <button data-nav="home" onclick="show('home')">🏠 خانه</button>
+    <button data-nav="stats" onclick="show('stats')">📊 آمار</button>
+  </nav>
+
+  <!-- IMPORT SHEET -->
+  <div class="sheet-back" id="sheetBack" onclick="if(event.target===this)closeSheet()">
+    <div class="sheet">
+      <h2>بکاپ جدید ⭐</h2>
+      <div style="color:var(--muted);font-size:13px">فایل خروجی چت را بده؛ فقط پیام‌های جدید اضافه می‌شوند.</div>
+      <label>اسم شما در چت‌ها</label>
+      <input id="myName" placeholder="مثلاً علی">
+      <label>اسم شخص</label>
+      <input id="contactName" placeholder="خالی بگذار تا از فایل خوانده شود">
+      <label>برنامه</label>
+      <select id="platform">
+        <option value="auto">تشخیص خودکار تلگرام / واتس‌اپ</option>
+        <option value="telegram">تلگرام</option>
+        <option value="whatsapp">واتس‌اپ</option>
+      </select>
+      <label>فایل خروجی چت</label>
+      <input id="file" type="file" accept=".json,.txt" multiple>
+      <button class="cta" onclick="importFiles()">بکاپ بگیر!</button>
+      <button class="cta white" onclick="closeSheet()">بستن</button>
+      <div class="hint">
+        تلگرام: در Telegram Desktop روی چت راست‌کلیک ← Export chat history ← فرمت JSON ← فایل result.json<br>
+        واتس‌اپ: در چت ← Export chat ← فایل متنی .txt<br>
+        داده‌ها فقط روی همین دستگاه ذخیره می‌شوند.
+      </div>
+    </div>
+  </div>
 </div>
+
 <script>
 const KEY='chatArchiveV1';
 let state=JSON.parse(localStorage.getItem(KEY)||'{"contacts":[],"myName":""}');
-let activeId=null;
+let activeId=null,current='home';
 const $=id=>document.getElementById(id);
 $('myName').value=state.myName||'';
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
 function save(){state.myName=$('myName').value.trim();localStorage.setItem(KEY,JSON.stringify(state))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
 function msgKey(m){return m.id?('id:'+m.id):hash([m.ts,m.sender,m.text,m.mediaName||''].join('|'))}
-function status(t){const el=$('status');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',6000)}
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',6500)}
 function fmtDay(ts){return new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(ts))}
 function fmtTime(ts){return new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}
-function initials(name){return esc((name||'؟').trim().slice(0,1))}
+function totalMsgs(){return state.contacts.reduce((a,c)=>a+c.messages.length,0)}
 
-function renderContacts(){
-  const box=$('contacts');box.innerHTML='';
-  if(!state.contacts.length){box.innerHTML='<div class="empty">هنوز بکاپی نیست.</div>';return}
-  [...state.contacts].sort((a,b)=>(b.messages.at(-1)?.ts||0)-(a.messages.at(-1)?.ts||0)).forEach(c=>{
-    const last=c.messages.at(-1);
-    const b=document.createElement('button');b.className='contact'+(c.id===activeId?' active':'');
-    b.innerHTML=`<div class="avatar">${initials(c.name)}</div><div class="meta"><div class="name">${esc(c.name)}</div><div class="last">${esc(last?.text||last?.mediaName||'')}</div></div><span class="badge">${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'} · ${c.messages.length.toLocaleString('fa-IR')}</span>`;
-    b.onclick=()=>{activeId=c.id;$('sidebar').classList.remove('open');render()};
-    box.appendChild(b);
-  });
+function show(name){
+  current=name;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('screen-'+name).classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
+  $('bottomNav').style.display=name==='chat'?'none':'grid';
+  $('fab').style.display=(name==='chats'||name==='home')?'block':'none';
+  render();
+}
+function renderWeek(){
+  const now=new Date(),day=(now.getDay()+1)%7; // Saturday first
+  const start=new Date(now);start.setDate(now.getDate()-day);
+  const names=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+  $('week').innerHTML=names.map((n,i)=>{
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const num=new Intl.DateTimeFormat('fa-IR',{day:'numeric'}).format(d);
+    return `<div class="${i===day?'today':''}"><div class="dow">${n.slice(0,3)}</div><div class="dnum">${num}</div></div>`;
+  }).join('');
 }
 function render(){
-  renderContacts();
-  const c=state.contacts.find(x=>x.id===activeId),main=$('main'),box=$('messages');
-  main.className=c?.platform==='whatsapp'?'whatsapp':'';
-  if(!c){$('headName').textContent='یک چت را انتخاب کنید';$('headMeta').textContent='یا از پنل کناری فایل بکاپ وارد کنید';$('headAvatar').textContent='؟';return}
-  $('headName').textContent=c.name;$('headAvatar').textContent=(c.name||'؟').slice(0,1);
-  $('headMeta').textContent=`${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'} · ${c.messages.length.toLocaleString('fa-IR')} پیام`;
-  const q=$('search').value.trim();
+  renderWeek();
+  const name=state.myName||'علی';
+  $('homeName').textContent=name;$('chatsName').textContent=name;
+  $('homeStars').textContent=fa(totalMsgs());$('chatsStars').textContent=fa(totalMsgs());
+  const apps=new Set(state.contacts.map(c=>c.platform)).size;
+  const media=state.contacts.reduce((a,c)=>a+c.messages.filter(m=>m.mediaName).length,0);
+  $('statChats').textContent=fa(state.contacts.length);$('statChats2').textContent=fa(state.contacts.length);
+  $('statMsgs').textContent=fa(totalMsgs());$('statMsgs2').textContent=fa(totalMsgs());
+  $('statApps').textContent=fa(apps);$('statMedia').textContent=fa(media);
+  const latest=[...state.contacts].sort((a,b)=>(b.messages.at(-1)?.ts||0)-(a.messages.at(-1)?.ts||0))[0];
+  $('latestRow').innerHTML=latest
+    ?`<div class="avatar small">${esc(latest.name.slice(0,1))}</div><div class="grow"><div class="name">${esc(latest.name)}</div><div class="sub">⭐ ${fa(latest.messages.length)} پیام · ${latest.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</div></div><span class="pill">آخرین بکاپ</span>`
+    :`<div class="avatar small">💬</div><div class="grow"><div class="name">هنوز بکاپی نیست</div><div class="sub">⭐ اولین بکاپت را بگیر!</div></div>`;
+  $('heroText').innerHTML=totalMsgs()
+    ?`<span class="hl">${esc(name)}</span> تا امروز<br>${fa(totalMsgs())} پیام را بکاپ گرفته است!`
+    :'هنوز بکاپی نگرفته‌ای!';
+  renderContacts();renderChat();
+}
+function renderContacts(){
+  const q=$('contactSearch').value.trim();
+  const list=[...state.contacts]
+    .filter(c=>!q||c.name.includes(q))
+    .sort((a,b)=>(b.messages.at(-1)?.ts||0)-(a.messages.at(-1)?.ts||0));
+  $('contacts').innerHTML=list.length?list.map(c=>{
+    const last=c.messages.at(-1);
+    return `<button class="row-item" onclick="openChat('${c.id}')">
+      <div class="avatar small">${esc(c.name.slice(0,1))}</div>
+      <div class="grow"><div class="name">${esc(c.name)}</div>
+      <div class="last">⭐ ${fa(c.messages.length)} پیام · ${esc(last?.text||last?.mediaName||'')}</div></div>
+      <span class="count">${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</span><span class="kebab">⋮</span>
+    </button>`;
+  }).join(''):'<div class="empty">هنوز چتی بکاپ گرفته نشده است.<br>دکمه‌ی زرد + را بزن و اولین بکاپ را بگیر.</div>';
+}
+function openChat(id){activeId=id;$('msgSearch').value='';show('chat')}
+function renderChat(){
+  const c=state.contacts.find(x=>x.id===activeId);if(!c)return;
+  $('chatName').textContent=c.name;$('chatAvatar').textContent=c.name.slice(0,1);
+  $('chatMeta').textContent=`${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'} · ⭐ ${fa(c.messages.length)} پیام`;
+  const q=$('msgSearch').value.trim();
   const msgs=q?c.messages.filter(m=>(m.text+' '+m.sender).includes(q)):c.messages;
-  box.innerHTML='';let day='';
-  if(q)box.innerHTML=`<div class="day">${msgs.length.toLocaleString('fa-IR')} نتیجه برای «${esc(q)}»</div>`;
-  msgs.forEach(m=>{
+  let html=q?`<div class="day">${fa(msgs.length)} نتیجه برای «${esc(q)}»</div>`:'',day='';
+  for(const m of msgs){
     const d=new Date(m.ts).toDateString();
-    if(d!==day){day=d;box.insertAdjacentHTML('beforeend',`<div class="day">${fmtDay(m.ts)}</div>`)}
+    if(d!==day){day=d;html+=`<div class="day">${fmtDay(m.ts)}</div>`}
     let text=esc(m.text);
     if(q)text=text.split(esc(q)).join(`<mark>${esc(q)}</mark>`);
     const own=state.myName&&m.sender===state.myName;
-    box.insertAdjacentHTML('beforeend',`<div class="msg ${own?'own':''}"><div class="sender">${esc(m.sender)}</div>${m.mediaName?`<div class="media">📎 ${esc(m.mediaName)}</div>`:''}<div class="text">${text}</div><div class="time">${fmtTime(m.ts)}</div></div>`);
-  });
-  if(!msgs.length)box.innerHTML='<div class="empty">پیامی پیدا نشد.</div>';
-  if(!q)box.scrollTop=box.scrollHeight;
+    html+=`<div class="msg ${own?'own':''}"><div class="sender">${esc(m.sender)}</div>${m.mediaName?`<div class="media">📎 ${esc(m.mediaName)}</div>`:''}<div class="text">${text}</div><div class="time">${fmtTime(m.ts)}</div></div>`;
+  }
+  $('messages').innerHTML=html||'<div class="empty">پیامی پیدا نشد.</div>';
+  if(!q)$('messages').scrollTop=$('messages').scrollHeight;
 }
+$('contactSearch').oninput=renderContacts;
+$('msgSearch').oninput=renderChat;
+$('myName').onchange=()=>{save();render()};
+
+function openSheet(forContactId){
+  if(forContactId){const c=state.contacts.find(x=>x.id===forContactId);if(c){$('contactName').value=c.name;$('platform').value=c.platform}}
+  $('sheetBack').classList.add('open');
+}
+function closeSheet(){$('sheetBack').classList.remove('open')}
 
 function telegramText(t){
   if(typeof t==='string')return t;
@@ -124,10 +355,11 @@ function telegramText(t){
 }
 function parseTelegram(data){
   const list=data.messages||data.chats?.list?.[0]?.messages||[];
-  return {name:data.name||data.chats?.list?.[0]?.name||'چت تلگرام',platform:'telegram',messages:list.filter(m=>m.type==='message'||m.text||m.photo||m.file).map(m=>({
-    id:'tg-'+m.id,ts:new Date(m.date).getTime(),sender:m.from||'نامشخص',text:telegramText(m.text),
-    mediaName:m.photo||m.file||(m.media_type?m.media_type:''),replyTo:m.reply_to_message_id||null
-  })).filter(m=>m.ts)};
+  return {name:data.name||data.chats?.list?.[0]?.name||'چت تلگرام',platform:'telegram',
+    messages:list.filter(m=>m.type==='message'||m.text||m.photo||m.file).map(m=>({
+      id:'tg-'+m.id,ts:new Date(m.date).getTime(),sender:m.from||'نامشخص',text:telegramText(m.text),
+      mediaName:m.photo||m.file||(m.media_type||''),replyTo:m.reply_to_message_id||null
+    })).filter(m=>m.ts)};
 }
 function parseWhatsApp(text,fileName){
   const lines=text.replace(/\r/g,'').split('\n'),msgs=[];let cur=null;
@@ -137,11 +369,11 @@ function parseWhatsApp(text,fileName){
     const m=line.match(re1)||line.match(re2);
     if(m){
       let [,d,mo,y,h,mi,s,ampm,sender,body]=m;
-      // WhatsApp exports are usually day/month in fa locale; swap if month impossible.
       if(+mo>12&&+d<=12)[d,mo]=[mo,d];
       y=+y<100?2000+ +y:+y;h=+h;
       if(ampm){if(/pm/i.test(ampm)&&h<12)h+=12;if(/am/i.test(ampm)&&h===12)h=0}
-      cur={ts:new Date(y,+mo-1,+d,h,+mi,+(s||0)).getTime(),sender:sender.trim(),text:body,mediaName:/<Media omitted>|<رسانه حذف شد>/i.test(body)?'رسانه':''};
+      cur={ts:new Date(y,+mo-1,+d,h,+mi,+(s||0)).getTime(),sender:sender.trim(),text:body,
+        mediaName:/<Media omitted>|<رسانه حذف شد>/i.test(body)?'رسانه':''};
       if(cur.mediaName)cur.text='';
       msgs.push(cur);
     }else if(cur&&line.trim()){cur.text+=(cur.text?'\n':'')+line}
@@ -149,22 +381,19 @@ function parseWhatsApp(text,fileName){
   const name=fileName.replace(/\.(txt|zip)$/i,'').replace(/^WhatsApp Chat with /i,'').replace(/^چت واتس‌اپ با /,'');
   return {name:name||'چت واتس‌اپ',platform:'whatsapp',messages:msgs};
 }
-function parseOwnBackup(data){
-  if(data.format!=='chat-archive')return null;
-  return {name:data.name,platform:data.platform,messages:data.messages};
-}
 async function importFiles(){
   const files=[...$('file').files];
-  if(!files.length){status('اول فایل خروجی چت را انتخاب کنید.');return}
+  if(!files.length){toast('اول فایل خروجی چت را انتخاب کن.');return}
   save();let totalNew=0,totalDup=0;
   for(const f of files){
     const text=await f.text();let parsed=null;
-    const forced=$('platform').value;
     try{
       if(f.name.toLowerCase().endsWith('.json')){
-        const data=JSON.parse(text);parsed=parseOwnBackup(data)||parseTelegram(data);
-      }else{parsed=parseWhatsApp(text,f.name)}
-    }catch(e){status(`خواندن ${f.name} ممکن نشد: ${e.message}`);continue}
+        const data=JSON.parse(text);
+        parsed=data.format==='chat-archive'?{name:data.name,platform:data.platform,messages:data.messages}:parseTelegram(data);
+      }else parsed=parseWhatsApp(text,f.name);
+    }catch(e){toast(`خواندن ${f.name} ممکن نشد: ${e.message}`);continue}
+    const forced=$('platform').value;
     if(forced!=='auto')parsed.platform=forced;
     const name=$('contactName').value.trim()||parsed.name;
     let contact=state.contacts.find(c=>c.name===name&&c.platform===parsed.platform);
@@ -172,39 +401,40 @@ async function importFiles(){
     const seen=new Set(contact.messages.map(msgKey));let added=0,dup=0;
     for(const m of parsed.messages){
       const k=msgKey(m);
-      if(seen.has(k)){dup++}else{seen.add(k);contact.messages.push({...m,key:k});added++}
+      if(seen.has(k))dup++;else{seen.add(k);contact.messages.push({...m,key:k});added++}
     }
     contact.messages.sort((a,b)=>a.ts-b.ts);
     activeId=contact.id;totalNew+=added;totalDup+=dup;
   }
-  save();render();
-  status(`تمام شد: ${totalNew.toLocaleString('fa-IR')} پیام جدید اضافه شد، ${totalDup.toLocaleString('fa-IR')} پیام تکراری رد شد.`);
+  save();closeSheet();show('chat');
+  toast(`تمام شد ⭐ ${fa(totalNew)} پیام جدید اضافه شد، ${fa(totalDup)} پیام تکراری رد شد.`);
 }
 function download(name,obj){
+  const content=JSON.stringify(obj,null,2);
+  if(window.AndroidBridge&&window.AndroidBridge.saveFile){window.AndroidBridge.saveFile(name,content);toast('فایل خروجی ذخیره شد.');return}
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
   a.download=name;a.click();URL.revokeObjectURL(a.href);
 }
-$('importBtn').onclick=importFiles;
-$('search').oninput=render;
-$('myName').onchange=()=>{save();render()};
-$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
-$('exportBtn').onclick=()=>{const c=state.contacts.find(x=>x.id===activeId);if(c)download(c.name+'-chat-archive.json',{format:'chat-archive',...c})};
-$('exportAllBtn').onclick=()=>download('chat-archive-all.json',{format:'chat-archive-all',contacts:state.contacts});
-$('deleteBtn').onclick=()=>{
+function exportActive(){const c=state.contacts.find(x=>x.id===activeId);if(c)download(c.name+'-chat-archive.json',{format:'chat-archive',...c})}
+function exportAll(){download('chat-archive-all.json',{format:'chat-archive-all',contacts:state.contacts})}
+function deleteActive(){
   const c=state.contacts.find(x=>x.id===activeId);
-  if(c&&confirm(`بکاپ «${c.name}» حذف شود؟`)){state.contacts=state.contacts.filter(x=>x.id!==activeId);activeId=state.contacts[0]?.id||null;save();render()}
-};
-$('demoBtn').onclick=()=>{
-  const now=Date.now();
-  const demo={id:'demo',name:'علی (نمونه)',platform:'telegram',messages:[
-    {ts:now-86400000,sender:'علی (نمونه)',text:'سلام! این فضای بکاپ تلگرامه.'},
-    {ts:now-86300000,sender:state.myName||'من',text:'سلام، تاریخ و ساعت همه پیام‌ها حفظ می‌شه.'},
-    {ts:now-3600000,sender:'علی (نمونه)',text:'هر بار فقط پیام‌های جدید اضافه می‌شن و تکراری‌ها حذف می‌شن.'}
+  if(c&&confirm(`بکاپ «${c.name}» حذف شود؟`)){
+    state.contacts=state.contacts.filter(x=>x.id!==activeId);activeId=null;save();show('chats');
+  }
+}
+function demo(){
+  const now=Date.now(),me=state.myName||'علی';
+  const demo={id:'demo',name:'سپیده (نمونه)',platform:'telegram',messages:[
+    {ts:now-86400000,sender:'سپیده (نمونه)',text:'سلام! این فضای بکاپ چته.'},
+    {ts:now-86300000,sender:me,text:'سلام، تاریخ و ساعت همه‌ی پیام‌ها حفظ می‌شه.'},
+    {ts:now-3600000,sender:'سپیده (نمونه)',text:'هر بار فقط پیام‌های جدید اضافه می‌شن و تکراری‌ها حذف می‌شن ⭐'}
   ]};
-  state.contacts=state.contacts.filter(c=>c.id!=='demo');state.contacts.push(demo);activeId='demo';save();render();
-};
-activeId=state.contacts[0]?.id||null;render();
+  state.contacts=state.contacts.filter(c=>c.id!=='demo');state.contacts.push(demo);
+  activeId='demo';save();show('chat');
+}
+show('home');
 </script>
 </body>
 </html>

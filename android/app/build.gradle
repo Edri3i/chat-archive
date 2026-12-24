@@ -1,0 +1,13 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.edri3i.chatarchive"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.edri3i.chatarchive"
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName "1.1"
+    }
+    buildTypes { release { minifyEnabled false } }
+}
