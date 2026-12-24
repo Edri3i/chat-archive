@@ -38,7 +38,26 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
 
-        webView.setWebViewClient(new WebViewClient());
+        final String sharedText = getIntent() != null
+                ? getIntent().getStringExtra(Intent.EXTRA_TEXT) : null;
+        webView.setWebViewClient(new WebViewClient() {
+            private boolean injected = false;
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (!injected && sharedText != null && !sharedText.isEmpty()) {
+                    injected = true;
+                    String escaped = sharedText
+                            .replace("\\", "\\\\")
+                            .replace("'", "\\'")
+                            .replace("\n", "\\n")
+                            .replace("\r", "");
+                    view.evaluateJavascript(
+                            "localStorage.setItem('chatArchivePendingShare','" + escaped + "');"
+                            + "openSheet();document.getElementById('pasteText').value='"
+                            + escaped + "';", null);
+                }
+            }
+        });
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
         webView.setWebChromeClient(new WebChromeClient() {
             @Override

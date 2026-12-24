@@ -37,7 +37,6 @@ button{cursor:pointer}
 /* cards */
 .card{background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px;position:relative}
 .card h2{margin:0;font-size:19px;font-weight:850}
-.stars{color:#f5b921;font-size:15px;letter-spacing:2px}
 .card p{color:var(--muted);line-height:1.9;font-size:14px;margin:10px 0}
 .person-row{display:flex;align-items:center;gap:11px;margin:14px 0}
 .person-row .grow{flex:1;min-width:0}.person-row .name{font-weight:800}
@@ -45,7 +44,6 @@ button{cursor:pointer}
 .boxes{display:flex;align-items:flex-start;gap:10px;justify-content:center;margin:16px 0 6px}
 .box{text-align:center}.box .num{background:var(--surface);border:var(--border);border-radius:12px;box-shadow:var(--shadow-sm);font-size:30px;font-weight:850;min-width:74px;padding:10px 6px}
 .box .lbl{font-size:12px;color:var(--muted);margin-top:7px;font-weight:650}
-.colon{color:var(--red);font-size:26px;font-weight:900;padding-top:16px}
 .cta{display:block;width:100%;background:var(--yellow);border:var(--border);border-radius:13px;box-shadow:var(--shadow);padding:14px;font-size:16.5px;font-weight:850;margin-top:16px}
 .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .cta.white{background:var(--surface)}.cta.red{background:var(--red);color:#fff}
@@ -113,7 +111,7 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
 .sheet{position:absolute;inset-inline:0;bottom:0;background:var(--cream);border-top:3px solid var(--ink);border-radius:26px 26px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto}
 .sheet h2{margin:0 0 4px;font-size:20px;font-weight:850}
 .sheet label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
-.sheet input,.sheet select{width:100%;background:var(--surface);border:var(--border);border-radius:13px;box-shadow:var(--shadow-sm);padding:12px 14px;outline:0}
+.sheet input,.sheet select,.sheet textarea{width:100%;background:var(--surface);border:var(--border);border-radius:13px;box-shadow:var(--shadow-sm);padding:12px 14px;outline:0}
 .sheet .hint{color:var(--muted);font-size:12.5px;line-height:1.9;margin-top:12px}
 #toast{position:absolute;top:16px;inset-inline:18px;background:var(--ink);color:var(--cream);border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;display:none;z-index:20;box-shadow:var(--shadow);line-height:1.8}
 
@@ -124,9 +122,6 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
 [data-theme="dark"] .cta.red{color:#fff}
 .icon{width:19px;height:19px;flex:0 0 auto;vertical-align:-4px}
 .icon-lg{width:54px;height:54px;stroke-width:1.8}
-.star-icon{width:15px;height:15px;color:#f5a623;vertical-align:-2px}
-.stars{display:inline-flex;gap:2px}
-.stars .star-icon{width:17px;height:17px}
 .avatar .icon{width:27px;height:27px}
 .search .icon{color:var(--muted)}
 .bottom-nav .icon{width:18px;height:18px}
@@ -142,25 +137,24 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
   <section class="screen" id="screen-home">
     <div class="top">
       <div class="avatar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <div class="who"><div class="name" id="homeName">علی</div><div class="sub">همیشه برنده‌ای!</div></div>
-      <span class="pill"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> <span id="homeStars">۰</span> پیام</span>
+      <div class="who"><div class="name" id="homeName">علی</div></div>
+      <span class="pill"><span id="homeStars">۰</span> پیام</span>
       <button class="theme-btn" onclick="toggleTheme()" title="حالت شب و روز" aria-label="حالت شب و روز"></button>
       <button class="pencil" onclick="openSheet()" title="بکاپ جدید"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
     </div>
         <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <h2>بکاپ چت‌ها</h2><span class="stars"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span>
+        <h2>بکاپ چت‌ها</h2>
       </div>
       <p>از چت هر شخص یک بکاپ کامل بگیر؛ با تاریخ و ساعت. هر بار فقط پیام‌های جدید اضافه می‌شوند و هیچ چتی با چت دیگری قاطی نمی‌شود.</p>
       <div class="person-row" id="latestRow"></div>
       <div class="boxes">
         <div class="box"><div class="num" id="statChats">۰</div><div class="lbl">چت</div></div>
-        <div class="colon">:</div>
-        <div class="box"><div class="num" id="statMsgs">۰</div><div class="lbl">پیام</div></div>
-        <div class="colon">:</div>
-        <div class="box"><div class="num" id="statApps">۰</div><div class="lbl">برنامه</div></div>
+                <div class="box"><div class="num" id="statMsgs">۰</div><div class="lbl">پیام</div></div>
+                <div class="box"><div class="num" id="statApps">۰</div><div class="lbl">برنامه</div></div>
       </div>
       <button class="cta" onclick="openSheet()">بکاپ جدید بگیرم!</button>
+      <button class="cta white" onclick="openDirectTelegram()">ریختن مستقیم چت تلگرام</button>
     </div>
     <div class="card">
       <h2>چطور کار می‌کند؟</h2>
@@ -173,8 +167,8 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
   <section class="screen" id="screen-chats">
     <div class="top">
       <div class="avatar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <div class="who"><div class="name" id="chatsName">علی</div><div class="sub">همیشه برنده‌ای!</div></div>
-      <span class="pill"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> <span id="chatsStars">۰</span> پیام</span>
+      <div class="who"><div class="name" id="chatsName">علی</div></div>
+      <span class="pill"><span id="chatsStars">۰</span> پیام</span>
       <button class="theme-btn" onclick="toggleTheme()" title="حالت شب و روز" aria-label="حالت شب و روز"></button>
       <button class="pencil" onclick="openSheet()" title="بکاپ جدید"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
     </div>
@@ -217,10 +211,8 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
       <h2>آمار بکاپ‌ها</h2>
       <div class="boxes">
         <div class="box"><div class="num" id="statChats2">۰</div><div class="lbl">چت</div></div>
-        <div class="colon">:</div>
-        <div class="box"><div class="num" id="statMsgs2">۰</div><div class="lbl">پیام</div></div>
-        <div class="colon">:</div>
-        <div class="box"><div class="num" id="statMedia">۰</div><div class="lbl">رسانه</div></div>
+                <div class="box"><div class="num" id="statMsgs2">۰</div><div class="lbl">پیام</div></div>
+                <div class="box"><div class="num" id="statMedia">۰</div><div class="lbl">رسانه</div></div>
       </div>
       <button class="cta white" onclick="exportAll()">خروجی همه‌ی بکاپ‌ها</button>
       <button class="cta white" onclick="demo()">نمایش نمونه</button>
@@ -245,10 +237,13 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
       <input id="contactName" placeholder="خالی بگذار تا از فایل خوانده شود">
       <label>برنامه</label>
       <select id="platform">
-        <option value="auto">تشخیص خودکار تلگرام / واتس‌اپ</option>
+        <option value="auto">تشخیص خودکار تلگرام / واتس‌اپ / ایمو</option>
         <option value="telegram">تلگرام</option>
         <option value="whatsapp">واتس‌اپ</option>
+        <option value="imo">ایمو (imo)</option>
       </select>
+      <label>یا متن چت را مستقیم اینجا بریز (کپی از تلگرام، ایمو یا واتس‌اپ)</label>
+      <textarea id="pasteText" rows="5" placeholder="پیام‌ها را از برنامه کپی کن و اینجا بچسبان…"></textarea>
       <label>فایل خروجی چت</label>
       <input id="file" type="file" accept=".json,.txt" multiple>
       <button class="cta" onclick="importFiles()">بکاپ بگیر!</button>
@@ -256,6 +251,8 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
       <div class="hint">
         تلگرام: در Telegram Desktop روی چت راست‌کلیک ← Export chat history ← فرمت JSON ← فایل result.json<br>
         واتس‌اپ: در چت ← Export chat ← فایل متنی .txt<br>
+        ایمو: خروجی متنی مستقیم ندارد؛ پیام‌ها را کپی و در کادر بالا بچسبان، یا از Me ← Settings ← Chats ← Request Account Info فایل اطلاعات حساب را بگیر.<br>
+        ریختن مستقیم: در اپ اندروید می‌توانی از تلگرام یا ایمو «اشتراک‌گذاری» را بزنی و Chat Archive را انتخاب کنی.<br>
         داده‌ها فقط روی همین دستگاه ذخیره می‌شوند.
       </div>
     </div>
@@ -269,8 +266,9 @@ let activeId=null,current='home';
 const $=id=>document.getElementById(id);
 $('myName').value=state.myName||'';
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const platformName=p=>({telegram:'تلگرام',whatsapp:'واتس‌اپ',imo:'ایمو'}[p]||p);
 const ICON={
- star:'<svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>',
+ star:'',
  message:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
  clip:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
  dots:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>',
@@ -313,8 +311,8 @@ function render(){
   $('statApps').textContent=fa(apps);$('statMedia').textContent=fa(media);
   const latest=[...state.contacts].sort((a,b)=>(b.messages.at(-1)?.ts||0)-(a.messages.at(-1)?.ts||0))[0];
   $('latestRow').innerHTML=latest
-    ?`<div class="avatar small">${esc(latest.name.slice(0,1))}</div><div class="grow"><div class="name">${esc(latest.name)}</div><div class="sub"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(latest.messages.length)} پیام · ${latest.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</div></div><span class="pill">آخرین بکاپ</span>`
-    :`<div class="avatar small">${ICON.message}</div><div class="grow"><div class="name">هنوز بکاپی نیست</div><div class="sub"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> اولین بکاپت را بگیر!</div></div>`;
+    ?`<div class="avatar small">${esc(latest.name.slice(0,1))}</div><div class="grow"><div class="name">${esc(latest.name)}</div><div class="sub">${fa(latest.messages.length)} پیام · ${platformName(latest.platform)}</div></div><span class="pill">آخرین بکاپ</span>`
+    :`<div class="avatar small">${ICON.message}</div><div class="grow"><div class="name">هنوز بکاپی نیست</div><div class="sub">اولین بکاپت را بگیر!</div></div>`;
   $('heroText').innerHTML=totalMsgs()
     ?`<span class="hl">${esc(name)}</span> تا امروز<br>${fa(totalMsgs())} پیام را بکاپ گرفته است!`
     :'هنوز بکاپی نگرفته‌ای!';
@@ -330,8 +328,8 @@ function renderContacts(){
     return `<button class="row-item" onclick="openChat('${c.id}')">
       <div class="avatar small">${esc(c.name.slice(0,1))}</div>
       <div class="grow"><div class="name">${esc(c.name)}</div>
-      <div class="last"><svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(c.messages.length)} پیام · ${esc(last?.text||last?.mediaName||'')}</div></div>
-      <span class="count">${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'}</span><span class="kebab">${ICON.dots}</span>
+      <div class="last">${fa(c.messages.length)} پیام · ${esc(last?.text||last?.mediaName||'')}</div></div>
+      <span class="count">${platformName(c.platform)}</span><span class="kebab">${ICON.dots}</span>
     </button>`;
   }).join(''):'<div class="empty">هنوز چتی بکاپ گرفته نشده است.<br>دکمه‌ی زرد + را بزن و اولین بکاپ را بگیر.</div>';
 }
@@ -339,7 +337,7 @@ function openChat(id){activeId=id;$('msgSearch').value='';show('chat')}
 function renderChat(){
   const c=state.contacts.find(x=>x.id===activeId);if(!c)return;
   $('chatName').textContent=c.name;$('chatAvatar').textContent=c.name.slice(0,1);
-  $('chatMeta').textContent=`${c.platform==='whatsapp'?'واتس‌اپ':'تلگرام'} · <svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(c.messages.length)} پیام`;
+  $('chatMeta').textContent=`${platformName(c.platform)} · ${fa(c.messages.length)} پیام`;
   const q=$('msgSearch').value.trim();
   const msgs=q?c.messages.filter(m=>(m.text+' '+m.sender).includes(q)):c.messages;
   let html=q?`<div class="day">${fa(msgs.length)} نتیجه برای «${esc(q)}»</div>`:'',day='';
@@ -397,9 +395,39 @@ function parseWhatsApp(text,fileName){
   const name=fileName.replace(/\.(txt|zip)$/i,'').replace(/^WhatsApp Chat with /i,'').replace(/^چت واتس‌اپ با /,'');
   return {name:name||'چت واتس‌اپ',platform:'whatsapp',messages:msgs};
 }
+function openDirectTelegram(){
+  $('platform').value='telegram';
+  openSheet();
+  setTimeout(()=>$('pasteText').focus(),80);
+  toast('پیام‌های تلگرام را کپی کن و در کادر متن بچسبان، یا فایل خروجی را انتخاب کن.');
+}
+function parsePasted(text,platform,name){
+  const lines=text.replace(/\r/g,'').split('\n'),msgs=[];let cur=null;
+  const pats=[
+    /^\[(\d{1,2}):(\d{2})(?::(\d{2}))?,?\s+(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})\]\s*([^:]+):\s?(.*)$/,
+    /^(.+?),\s*\[(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})\s+(\d{1,2}):(\d{2})\]\s*$/,
+    /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4}),?\s+(\d{1,2}):(\d{2})\s*-\s*([^:]+):\s?(.*)$/
+  ];
+  for(const line of lines){
+    let m=line.match(pats[0]);
+    if(m){cur={ts:new Date(+m[6]<100?2000+ +m[6]:+m[6],+m[5]-1,+m[4],+m[1],+m[2],+(m[3]||0)).getTime(),sender:m[7].trim(),text:m[8]};msgs.push(cur);continue}
+    m=line.match(pats[1]);
+    if(m){cur={ts:new Date(+m[4]<100?2000+ +m[4]:+m[4],+m[3]-1,+m[2],+m[5],+m[6]).getTime(),sender:m[1].trim(),text:''};msgs.push(cur);continue}
+    m=line.match(pats[2]);
+    if(m){cur={ts:new Date(+m[3]<100?2000+ +m[3]:+m[3],+m[2]-1,+m[1],+m[4],+m[5]).getTime(),sender:m[6].trim(),text:m[7]};msgs.push(cur);continue}
+    if(cur&&line.trim())cur.text+=(cur.text?'\n':'')+line;
+  }
+  const clean=msgs.filter(m=>m.text.trim());
+  if(clean.length)return {name:name||'چت مستقیم',platform,messages:clean};
+  // plain copied text with no timestamps: keep order, stamp from now backwards by seconds
+  const plain=lines.map(l=>l.trim()).filter(Boolean);
+  const now=Date.now();
+  return {name:name||'چت مستقیم',platform,messages:plain.map((t,i)=>({ts:now-(plain.length-i)*1000,sender:name||'نامشخص',text:t}))};
+}
 async function importFiles(){
   const files=[...$('file').files];
-  if(!files.length){toast('اول فایل خروجی چت را انتخاب کن.');return}
+  const pasted=$('pasteText').value.trim();
+  if(!files.length&&!pasted){toast('اول فایل خروجی چت را انتخاب کن یا متن چت را بچسبان.');return}
   save();let totalNew=0,totalDup=0;
   for(const f of files){
     const text=await f.text();let parsed=null;
@@ -422,8 +450,22 @@ async function importFiles(){
     contact.messages.sort((a,b)=>a.ts-b.ts);
     activeId=contact.id;totalNew+=added;totalDup+=dup;
   }
+  if(pasted){
+    const forced=$('platform').value;
+    const parsed=parsePasted(pasted,forced==='auto'?'telegram':forced,$('contactName').value.trim());
+    const name=$('contactName').value.trim()||parsed.name;
+    let contact=state.contacts.find(c=>c.name===name&&c.platform===parsed.platform);
+    if(!contact){contact={id:hash(name+parsed.platform+Date.now()),name,platform:parsed.platform,messages:[]};state.contacts.push(contact)}
+    const seen=new Set(contact.messages.map(msgKey));
+    for(const m of parsed.messages){
+      const k=msgKey(m);
+      if(seen.has(k))totalDup++;else{seen.add(k);contact.messages.push({...m,key:k});totalNew++}
+    }
+    contact.messages.sort((a,b)=>a.ts-b.ts);activeId=contact.id;
+    $('pasteText').value='';
+  }
   save();closeSheet();show('chat');
-  toast(`تمام شد <svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> ${fa(totalNew)} پیام جدید اضافه شد، ${fa(totalDup)} پیام تکراری رد شد.`);
+  toast(`تمام شد ${fa(totalNew)} پیام جدید اضافه شد، ${fa(totalDup)} پیام تکراری رد شد.`);
 }
 function download(name,obj){
   const content=JSON.stringify(obj,null,2);
@@ -451,6 +493,8 @@ function demo(){
   activeId='demo';save();show('chat');
 }
 show('home');
+const pendingShare=localStorage.getItem('chatArchivePendingShare');
+if(pendingShare){localStorage.removeItem('chatArchivePendingShare');openSheet();$('pasteText').value=pendingShare}
 </script>
 </body>
 </html>
