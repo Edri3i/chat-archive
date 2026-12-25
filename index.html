@@ -228,6 +228,11 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
       <button class="cta white" onclick="exportAll()" style="display:none"></button>
       <button class="cta white" onclick="demo()">نمایش نمونه</button>
     </div>
+    <div class="card">
+      <h2>به‌روزرسانی برنامه</h2>
+      <div class="sub" style="line-height:1.9">نسخه‌ی جدید را روی همین نسخه نصب کن و برنامه را حذف نکن؛ با نصب به‌روزرسانی، همه‌ی چت‌های آرشیوشده و تنظیمات سر جایشان می‌مانند و فقط قابلیت‌های جدید اضافه می‌شوند. حذف برنامه همه‌ی بکاپ‌ها را پاک می‌کند.</div>
+      <button class="cta white" onclick="exportAll()">قبل از به‌روزرسانی، از همه‌ی بکاپ‌ها خروجی بگیر</button>
+    </div>
   </section>
 
   <button class="fab" id="fab" onclick="openSheet()">+</button>
@@ -255,13 +260,21 @@ mark{background:var(--red);color:#fff;border-radius:4px;padding:0 2px}
       </select>
       <label>یا متن چت را مستقیم اینجا بریز (کپی از تلگرام، ایمو یا واتس‌اپ)</label>
       <textarea id="pasteText" rows="5" placeholder="پیام‌ها را از برنامه کپی کن و اینجا بچسبان…"></textarea>
+      <label>جمع‌آوری سریع ایمو (پیام‌به‌پیام)</label>
+      <div class="row" style="display:flex;gap:8px">
+        <button type="button" class="cta white" id="senderThem" onclick="setQuickSender('them')" style="margin-top:0">پیام اوست</button>
+        <button type="button" class="cta white" id="senderMe" onclick="setQuickSender('me')" style="margin-top:0">پیام من است</button>
+      </div>
+      <button type="button" class="cta" onclick="quickAdd(true)">از کلیپ‌بورد بچسبان و اضافه کن</button>
+      <button type="button" class="cta white" onclick="quickAdd(false)">متن بالا را اضافه کن</button>
+      <div class="hint" id="quickCount">در ایمو هر پیام را کپی کن، اینجا دکمه‌ی کلیپ‌بورد را بزن؛ لازم نیست از این صفحه بیرون بروی.</div>
       <label>فایل خروجی چت</label>
-      <input id="file" type="file" accept=".json,.txt" multiple>
+      <input id="file" type="file" accept=".json,.txt,.zip" multiple>
       <button class="cta" onclick="importFiles()">بکاپ بگیر!</button>
       <button class="cta white" onclick="closeSheet()">بستن</button>
       <div class="hint">
         تلگرام: در Telegram Desktop روی چت راست‌کلیک ← Export chat history ← فرمت JSON ← فایل result.json<br>
-        واتس‌اپ: در چت ← Export chat ← فایل متنی .txt<br>
+        واتس‌اپ: در چت ← Export chat ← همان فایل .zip را مستقیم اینجا انتخاب کن (فایل .txt هم قبول است)<br>
         ایمو: خروجی متنی مستقیم ندارد؛ پیام‌ها را کپی و در کادر بالا بچسبان، یا از Me ← Settings ← Chats ← Request Account Info فایل اطلاعات حساب را بگیر.<br>
         ریختن مستقیم: در اپ اندروید می‌توانی از تلگرام یا ایمو «اشتراک‌گذاری» را بزنی و Chat Archive را انتخاب کنی.<br>
         داده‌ها فقط روی همین دستگاه ذخیره می‌شوند.
@@ -406,6 +419,42 @@ function parseWhatsApp(text,fileName){
   const name=fileName.replace(/\.(txt|zip)$/i,'').replace(/^WhatsApp Chat with /i,'').replace(/^چت واتس‌اپ با /,'');
   return {name:name||'چت واتس‌اپ',platform:'whatsapp',messages:msgs};
 }
+let quickSender='them',quickAdded=0;
+function setQuickSender(who){
+  quickSender=who;
+  $('senderThem').style.background=who==='them'?'var(--yellow)':'var(--surface)';
+  $('senderMe').style.background=who==='me'?'var(--yellow)':'var(--surface)';
+}
+function quickAdd(fromClipboard){
+  let text=$('pasteText').value.trim();
+  if(fromClipboard){
+    if(window.AndroidBridge&&window.AndroidBridge.getClipboardText)text=(window.AndroidBridge.getClipboardText()||'').trim();
+    else if(navigator.clipboard&&navigator.clipboard.readText){
+      navigator.clipboard.readText().then(t=>{$('pasteText').value=t;quickAdd(false)}).catch(()=>toast('دسترسی به کلیپ‌بورد ممکن نشد؛ متن را دستی بچسبان.'));
+      return;
+    }
+  }
+  if(!text){toast('اول یک پیام را در ایمو کپی کن.');return}
+  save();
+  const name=$('contactName').value.trim();
+  if(!name){toast('اول اسم شخص را بنویس تا پیام‌ها قاطی نشوند.');return}
+  const forced=$('platform').value;
+  const platform=forced==='auto'?'imo':forced;
+  let contact=state.contacts.find(c=>c.name===name&&c.platform===platform);
+  if(!contact){contact={id:hash(name+platform+Date.now()),name,platform,messages:[]};state.contacts.push(contact)}
+  const sender=quickSender==='me'?(state.myName||'من'):name;
+  const parsed=parsePasted(text,platform,name);
+  const msgs=parsed.messages.length&&parsed.messages[0].sender!==name?parsed.messages:[{ts:Date.now(),sender,text}];
+  const seen=new Set(contact.messages.map(msgKey));let added=0;
+  for(const m of msgs){
+    const mm={...m,sender:m.sender&&m.sender!=='نامشخص'?m.sender:sender};
+    const k=msgKey(mm);
+    if(!seen.has(k)){seen.add(k);contact.messages.push({...mm,key:k});added++}
+  }
+  contact.messages.sort((a,b)=>a.ts-b.ts);activeId=contact.id;quickAdded+=added;
+  $('pasteText').value='';save();render();
+  $('quickCount').textContent=added?`اضافه شد. تا حالا در این نوبت ${fa(quickAdded)} پیام جمع شده؛ پیام بعدی را در ایمو کپی کن.`:'این پیام تکراری بود و اضافه نشد.';
+}
 function openDirectTelegram(){
   $('platform').value='telegram';
   openSheet();
@@ -435,18 +484,65 @@ function parsePasted(text,platform,name){
   const now=Date.now();
   return {name:name||'چت مستقیم',platform,messages:plain.map((t,i)=>({ts:now-(plain.length-i)*1000,sender:name||'نامشخص',text:t}))};
 }
+// Minimal ZIP reader: WhatsApp/Telegram exports arrive as .zip; pull the chat
+// text (or result.json) straight out so no manual unzipping/conversion is needed.
+async function unzipChatFile(file){
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+  let eocd=-1;
+  for(let i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}
+  }
+  if(eocd<0)throw new Error('فایل زیپ خوانده نشد');
+  const count=dv.getUint16(eocd+10,true);
+  let off=dv.getUint32(eocd+16,true);
+  const entries=[];
+  for(let n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    const method=dv.getUint16(off+10,true);
+    const compSize=dv.getUint32(off+20,true);
+    const nameLen=dv.getUint16(off+28,true);
+    const extraLen=dv.getUint16(off+30,true);
+    const commentLen=dv.getUint16(off+32,true);
+    const localOff=dv.getUint32(off+42,true);
+    const name=new TextDecoder().decode(buf.subarray(off+46,off+46+nameLen));
+    entries.push({name,method,compSize,localOff});
+    off+=46+nameLen+extraLen+commentLen;
+  }
+  const wanted=entries.filter(e=>/\.(txt|json)$/i.test(e.name))
+    .sort((a,b)=>(/result\.json$/i.test(b.name)-/result\.json$/i.test(a.name))||(b.compSize-a.compSize));
+  if(!wanted.length)throw new Error('داخل زیپ فایل چت پیدا نشد');
+  const e=wanted[0];
+  const lNameLen=dv.getUint16(e.localOff+26,true);
+  const lExtraLen=dv.getUint16(e.localOff+28,true);
+  const start=e.localOff+30+lNameLen+lExtraLen;
+  const data=buf.subarray(start,start+e.compSize);
+  let raw;
+  if(e.method===0)raw=data;
+  else if(e.method===8){
+    if(typeof DecompressionStream==='undefined')throw new Error('این مرورگر بازکردن زیپ را پشتیبانی نمی‌کند');
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    raw=new Uint8Array(await new Response(stream).arrayBuffer());
+  }else throw new Error('روش فشرده‌سازی این زیپ پشتیبانی نمی‌شود');
+  return {name:e.name.split('/').pop(),text:new TextDecoder().decode(raw)};
+}
 async function importFiles(){
   const files=[...$('file').files];
   const pasted=$('pasteText').value.trim();
   if(!files.length&&!pasted){toast('اول فایل خروجی چت را انتخاب کن یا متن چت را بچسبان.');return}
   save();let totalNew=0,totalDup=0;
   for(const f of files){
-    const text=await f.text();let parsed=null;
+    let parsed=null;
     try{
-      if(f.name.toLowerCase().endsWith('.json')){
+      let text,fileName=f.name;
+      if(f.name.toLowerCase().endsWith('.zip')){
+        const inner=await unzipChatFile(f);
+        text=inner.text;fileName=inner.name;
+      }else text=await f.text();
+      if(fileName.toLowerCase().endsWith('.json')){
         const data=JSON.parse(text);
         parsed=data.format==='chat-archive'?{name:data.name,platform:data.platform,messages:data.messages}:parseTelegram(data);
-      }else parsed=parseWhatsApp(text,f.name);
+      }else parsed=parseWhatsApp(text,fileName);
     }catch(e){toast(`خواندن ${f.name} ممکن نشد: ${e.message}`);continue}
     const forced=$('platform').value;
     if(forced!=='auto')parsed.platform=forced;
@@ -528,7 +624,7 @@ function demo(){
   state.contacts=state.contacts.filter(c=>c.id!=='demo');state.contacts.push(demo);
   activeId='demo';save();show('chat');
 }
-show('home');refreshBiometric();
+show('home');refreshBiometric();setQuickSender('them');
 const pendingShare=localStorage.getItem('chatArchivePendingShare');
 if(pendingShare){localStorage.removeItem('chatArchivePendingShare');openSheet();$('pasteText').value=pendingShare}
 </script>

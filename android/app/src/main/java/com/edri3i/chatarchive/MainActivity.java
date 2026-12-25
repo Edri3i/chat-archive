@@ -2,6 +2,8 @@ package com.edri3i.chatarchive;
 
 import android.app.Activity;
 import android.content.ContentValues;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -67,6 +69,7 @@ public class MainActivity extends Activity {
     }
 
     private void applyFullscreen() {
+      try {
         Window window = getWindow();
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(Color.TRANSPARENT);
@@ -94,6 +97,9 @@ public class MainActivity extends Activity {
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             window.setAttributes(params);
         }
+      } catch (Exception ignored) {
+        // Fullscreen is cosmetic; never block app startup for it.
+      }
     }
 
     @Override
@@ -209,12 +215,11 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
+        settings.setLoadWithOverviewMode(false);
         settings.setTextZoom(100);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        webView.setInitialScale(0);
         webView.setBackgroundColor(Color.rgb(255, 248, 236));
 
         final String sharedText = getIntent() != null
@@ -323,6 +328,17 @@ public class MainActivity extends Activity {
         public void setBiometricLock(boolean enabled) {
             prefs().edit().putBoolean(KEY_BIO_LOCK, enabled).apply();
             if (enabled) unlocked = true;
+        }
+
+        @JavascriptInterface
+        public String getClipboardText() {
+            ClipboardManager clipboard =
+                    (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (clipboard == null || !clipboard.hasPrimaryClip()) return "";
+            ClipData clip = clipboard.getPrimaryClip();
+            if (clip == null || clip.getItemCount() == 0) return "";
+            CharSequence text = clip.getItemAt(0).coerceToText(MainActivity.this);
+            return text == null ? "" : text.toString();
         }
 
         @JavascriptInterface
